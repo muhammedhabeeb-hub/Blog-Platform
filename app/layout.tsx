@@ -1,9 +1,6 @@
 import type { Metadata } from 'next'
-import { Geist } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
-
-const geist = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 
 export const metadata: Metadata = {
   title: 'BlogPlatform',
@@ -12,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} h-full`}>
-      <body className="min-h-full flex flex-col bg-gray-50">
+    <html lang="en" className="h-full">
+      <body className="min-h-full flex flex-col bg-[#0a0a0f] text-slate-100">
         <Navbar />
         <main className="flex-1">{children}</main>
       </body>

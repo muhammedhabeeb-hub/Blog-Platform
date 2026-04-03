@@ -28,25 +28,45 @@ export default async function PostPage({
   })
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-bold mb-4" style={{ color: 'var(--dark-navy)' }}>
-        {post.title}
-      </h1>
-      <div className="flex items-center gap-2 text-sm mb-8" style={{ color: 'var(--gray-text)' }}>
+    <div className="min-h-screen bg-[#0a0a0f]">
+      {/* Subtle top gradient */}
+      <div className="absolute top-14 left-0 right-0 h-64 bg-gradient-to-b from-sky-500/5 to-transparent pointer-events-none" />
+
+      <article className="relative max-w-2xl mx-auto px-4 py-12">
+        {/* Back link */}
         <Link
-          href={`/authors/${author?.username}`}
-          className="font-medium hover:underline"
-          style={{ color: 'var(--blue-primary)' }}
+          href="/"
+          className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-300 transition-colors mb-8 group"
         >
-          {author?.username}
+          <svg className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          All posts
         </Link>
-        <span>·</span>
-        <time>{date}</time>
-      </div>
-      <div
-        className="prose"
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+
+        {/* Title */}
+        <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight tracking-tight">
+          {post.title}
+        </h1>
+
+        {/* Meta */}
+        <div className="flex items-center gap-3 text-sm text-slate-500 mb-10 pb-8 border-b border-white/5">
+          <Link
+            href={`/authors/${author?.username}`}
+            className="font-medium text-sky-400 hover:text-sky-300 transition-colors"
+          >
+            @{author?.username}
+          </Link>
+          <span className="text-slate-700">·</span>
+          <time className="tabular-nums">{date}</time>
+        </div>
+
+        {/* Content */}
+        <div
+          className="prose"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      </article>
     </div>
   )
 }

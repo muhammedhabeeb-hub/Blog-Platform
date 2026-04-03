@@ -20,9 +20,9 @@ export default function DeletePostButton({ id }: { id: string }) {
     <button
       onClick={handleDelete}
       disabled={isPending}
-      className="text-sm text-red-500 hover:underline disabled:opacity-60"
+      className="text-xs font-medium px-3 py-1.5 rounded-lg text-red-400/70 hover:text-red-400 hover:bg-red-500/10 transition-all border border-transparent hover:border-red-500/20 disabled:opacity-50"
     >
-      {isPending ? 'Deleting...' : 'Delete'}
+      {isPending ? 'Deleting…' : 'Delete'}
     </button>
   )
 }

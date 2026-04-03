@@ -10,10 +10,9 @@ export default function LogoutButton() {
     <button
       onClick={() => startTransition(() => logout())}
       disabled={isPending}
-      className="text-sm font-medium px-4 py-1.5 rounded text-white disabled:opacity-60"
-      style={{ backgroundColor: 'var(--purple-secondary)' }}
+      className="text-sm font-medium px-4 py-1.5 rounded-full text-slate-300 border border-white/10 hover:text-white hover:border-white/20 hover:bg-white/5 transition-all disabled:opacity-50"
     >
-      {isPending ? 'Logging out...' : 'Log out'}
+      {isPending ? 'Logging out…' : 'Log out'}
     </button>
   )
 }
